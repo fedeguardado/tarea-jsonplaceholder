@@ -1,0 +1,86 @@
+:root {
+  --fondo: #f5f7fb;
+  --panel: #ffffff;
+  --texto: #1f2937;
+  --tenue: #6b7280;
+  --borde: #e5e7eb;
+  --primario: #2563eb;
+  --exito: #15803d;
+  --peligro: #dc2626;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+a { color: var(--primario); }
+
+/* ---------- Barra de navegación ---------- */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--borde);
+}
+.logo { font-weight: 700; }
+.navbar nav { display: flex; gap: 20px; }
+.navbar a { text-decoration: none; color: var(--texto); padding-bottom: 2px; }
+.navbar a.active { color: var(--primario); border-bottom: 2px solid var(--primario); font-weight: 600; }
+
+.contenedor { max-width: 960px; margin: 0 auto; padding: 24px; }
+
+/* ---------- Botones ---------- */
+button, .boton {
+  font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--borde); background: var(--panel); color: var(--texto);
+  text-decoration: none; display: inline-block;
+}
+button:hover, .boton:hover { border-color: var(--primario); }
+.primario { background: var(--primario); color: #fff; border-color: var(--primario); }
+.peligro { color: var(--peligro); border-color: var(--peligro); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.acciones { display: flex; gap: 8px; margin-top: 8px; }
+.ver-mas { display: block; margin: 16px auto; }
+
+/* ---------- Inicio ---------- */
+.inicio { text-align: center; padding-top: 24px; }
+.opciones-inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.opcion {
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 24px;
+  text-decoration: none; color: var(--texto);
+}
+.opcion:hover { border-color: var(--primario); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+.opcion .icono { font-size: 36px; }
+
+/* ---------- Tarjetas y listas ---------- */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.lista { display: flex; flex-direction: column; gap: 12px; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
+.tenue { color: var(--tenue); font-size: 14px; }
+
+/* ---------- Formulario ---------- */
+.formulario {
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 12px;
+  padding: 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;
+}
+.formulario label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+input, textarea, select {
+  font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borde);
+}
+.con-error { border-color: var(--peligro); }
+.texto-error { color: var(--peligro); font-weight: 400; font-size: 14px; }
+
+/* ---------- Mensajes ---------- */
+.mensaje {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 500;
+}
+.mensaje-exito { background: #dcfce7; color: var(--exito); }
+.mensaje-error { background: #fee2e2; color: var(--peligro); }
+.mensaje-info { background: #dbeafe; color: var(--primario); }
+.mensaje .cerrar { border: none; background: transparent; font-size: 20px; padding: 0 4px; color: inherit; }
+
+.estado { text-align: center; color: var(--tenue); padding: 32px 0; }
+.estado-error { color: var(--peligro); }
